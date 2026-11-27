@@ -8,11 +8,20 @@ interface Props {
 }
 const { photo, alt, eager = false, missing = false, format } = Astro.props;
 const smallFrame = photo === 'contrast' || photo === 'brand';
-const showPhoto = import.meta.env.DEV && Boolean(process.env.HOVAN_LOCAL_PHOTO_ROOT && process.env.HOVAN_LOCAL_PHOTO_MAP) && !missing;
+const privatePhotoIds: string[] | undefined = import.meta.env.HOVAN_PRIVATE_PHOTO_IDS;
+if (privatePhotoIds && !missing && !privatePhotoIds.includes(photo)) {
+  throw new Error('The private photo map is missing the required image: ' + photo);
+}
+
+const localPreview = import.meta.env.DEV && Boolean(process.env.HOVAN_LOCAL_PHOTO_ROOT && process.env.HOVAN_LOCAL_PHOTO_MAP);
+const showPhoto = !missing && (Boolean(privatePhotoIds) || localPreview);
+const src = privatePhotoIds
+  ? import.meta.env.BASE_URL.replace(/\/$/, '') + '/review-photos/' + photo + '.webp'
+  : '/__p1b-photo/' + photo;
 ---
 <figure class:list={['photo', photo, format, { placeholder: !showPhoto }]}>
   {showPhoto
-    ? <img src={'/__p1b-photo/' + photo} alt={alt} width={smallFrame ? 1200 : 1467} height={smallFrame ? 1800 : 2200} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+    ? <img src={src} alt={alt} width={smallFrame ? 1200 : 1467} height={smallFrame ? 1800 : 2200} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
     : <figcaption>{missing ? 'Фото готовится' : 'Фото в закрытом просмотре'}</figcaption>}
 </figure>
 

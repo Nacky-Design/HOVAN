@@ -10,7 +10,9 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "build:private": "astro build --config astro.private.config.mjs",
+    "preview:private": "astro preview --config astro.private.config.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.2.8",

@@ -7,7 +7,7 @@ const photoRoot = process.env.HOVAN_LOCAL_PHOTO_ROOT;
 const hasPhotoRoot = Boolean(photoRoot && isAbsolute(photoRoot));
 const photoMap = process.env.HOVAN_LOCAL_PHOTO_MAP;
 
-function loadPhotoMap() {
+export function loadPhotoMap() {
   if (!photoMap || !isAbsolute(photoMap)) return {};
   const source = JSON.parse(readFileSync(photoMap, 'utf8'));
   const entries = Object.entries(source).filter(([key, path]) =>
@@ -15,6 +15,13 @@ function loadPhotoMap() {
     typeof path === 'string' && /^[a-z0-9_-]+\/[a-z0-9_-]+\.webp$/i.test(path),
   );
   return Object.fromEntries(entries);
+}
+
+export async function resolvePhoto(root, relativePath) {
+  const file = await realpath(join(root, relativePath)).catch(() => null);
+  if (!file?.startsWith(root + sep)) return null;
+  const info = await stat(file).catch(() => null);
+  return info?.isFile() ? { file, size: info.size } : null;
 }
 
 function privatePhotos() {
@@ -54,22 +61,20 @@ function privatePhotos() {
           response.writeHead(405, { Allow: 'GET, HEAD' }).end();
           return;
         }
-        const file = await realpath(join(realRoot, photos[key])).catch(() => null);
-        const withinRoot = file?.startsWith(realRoot + sep);
-        const info = withinRoot ? await stat(file).catch(() => null) : null;
-        if (!info?.isFile()) {
+        const photo = await resolvePhoto(realRoot, photos[key]);
+        if (!photo) {
           response.writeHead(404).end();
           return;
         }
         response.writeHead(200, {
           'Content-Type': 'image/webp',
-          'Content-Length': info.size,
+          'Content-Length': photo.size,
           'Cache-Control': 'no-store',
           'Cross-Origin-Resource-Policy': 'same-origin',
           'X-Robots-Tag': 'noindex, nofollow',
         });
         if (request.method === 'HEAD') response.end();
-        else createReadStream(file).on('error', () => response.destroy()).pipe(response);
+        else createReadStream(photo.file).on('error', () => response.destroy()).pipe(response);
       });
     },
   };
