@@ -710,6 +710,14 @@ body>.mast{position:relative!important}
 #scope-hishat .hishat .copy{padding:var(--sp-16) var(--outer) var(--sp-20);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-6) var(--sp-20)}
 #scope-hishat .hishat h2{font-size:var(--f-display);max-width:13ch}
 #scope-hishat .hishat .actions{margin-top:var(--sp-6)}}
+/* MOB-01.7a — HISHAT mobile optical rhythm. */
+@media(max-width:899px){
+#scope-hishat .hishat .hishat-word{font-size:clamp(56px,18vw,104px)}
+#scope-hishat .hishat .copy{padding:var(--sp-8) var(--outer) var(--sp-14);gap:var(--sp-6)}
+#scope-hishat .hishat .story-toggle{margin-top:var(--sp-3);font-size:var(--f-small);gap:var(--sp-3)}
+#scope-hishat .hishat .story{margin:var(--sp-3) 0 var(--sp-6)}
+#scope-hishat .hishat .actions .btn{width:100%;max-width:400px;min-height:52px}
+}
 @media (prefers-reduced-motion:reduce){#scope-hishat *,#scope-hishat *::before,#scope-hishat *::after{transition:none!important;scroll-behavior:auto!important}}
 #scope-kami-story h2,#scope-kami-story p,#scope-kami-story figure,#scope-kami-story blockquote{margin:0}
 #scope-kami-story button{font:inherit;cursor:pointer}
@@ -738,6 +746,17 @@ body>.mast{position:relative!important}
 #scope-kami-story .d-intro{grid-column:1;grid-row:2;align-self:end;padding-bottom:var(--sp-6);max-width:36ch}
 #scope-kami-story .d-foot{grid-template-columns:1fr 1fr;gap:var(--sp-16);margin-top:var(--sp-12)}
 #scope-kami-story .e{padding-top:var(--sp-16)}}
+/* MOB-01.7a — retain the wind metaphor, align quote, photo and copy. */
+@media(max-width:899px){
+#scope-kami-story .d{padding:var(--sp-12) var(--outer) var(--section)}
+#scope-kami-story .d-stage{gap:var(--sp-6)}
+#scope-kami-story .d-quote{font-size:clamp(28px,8.2vw,48px);line-height:1.06;letter-spacing:-.045em}
+#scope-kami-story .d-quote .wind{font-size:clamp(64px,22vw,120px);line-height:.94;letter-spacing:-.06em}
+#scope-kami-story .d cite{margin-top:var(--sp-3)}
+#scope-kami-story .d-photo{margin-inline:0}
+#scope-kami-story .d-intro{gap:var(--sp-4)}
+#scope-kami-story .d-foot{gap:var(--sp-5);margin-top:var(--sp-6);font-size:var(--f-body);line-height:1.55}
+}
 #scope-nocturne button{font:inherit;cursor:pointer}
 #scope-nocturne button:focus-visible,#scope-nocturne a:focus-visible{outline:2px solid var(--berry);outline-offset:4px}
 #scope-nocturne .nc-scene{isolation:isolate;position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:660px;background:#380d20;color:#fff3e8}
@@ -772,14 +791,14 @@ body>.mast{position:relative!important}
 #scope-nocturne .nc-scene.nc-is-open .nc-story-content{visibility:hidden}
 @media (max-width:899px){#scope-nocturne .nc-scene{display:flex;flex-direction:column;min-height:0}
 #scope-nocturne .nc-story-image{position:relative;aspect-ratio:4/3;background-image:var(--story-photo);background-position:34% 46%}
-#scope-nocturne .nc-story-content{padding:36px 24px 48px}
+#scope-nocturne .nc-story-content{padding:var(--sp-10) var(--outer) var(--sp-14)}
 #scope-nocturne .nc-story-wordmark{font-size:24px}
 #scope-nocturne .nc-story-ornament{width:168px;margin:20px auto 24px}
 #scope-nocturne .nc-scene-title{max-width:450px}
-#scope-nocturne .nc-story-deck{font-size:16px;margin-top:24px}
-#scope-nocturne .nc-story-cta{margin-top:28px}
+#scope-nocturne .nc-story-deck{font-size:var(--f-body);line-height:1.55;margin-top:var(--sp-6)}
+#scope-nocturne .nc-story-cta{margin-top:var(--sp-7);width:100%;max-width:400px;min-width:0}
 #scope-nocturne .nc-drawer{width:100%}}
-@media (max-width:430px){#scope-nocturne .nc-drawer-body{padding:24px 20px 32px}
+@media (max-width:430px){#scope-nocturne .nc-drawer-body{padding:var(--sp-6) var(--outer) var(--sp-8)}
 #scope-nocturne .nc-drawer-title{margin-bottom:24px}
 #scope-nocturne .nc-drawer-body .nc-editorial-photo{margin-top:24px;margin-bottom:32px}
 #scope-nocturne .nc-drawer-body .nc-identity-photo{width:84%}
@@ -810,6 +829,16 @@ body>.mast{position:relative!important}
 #scope-nocturne .nc-archive-pagination .hl-gallery-segment[aria-pressed=true]::after{height:5px;background:var(--berry)}
 #scope-nocturne .nc-archive-pagination .hl-gallery-segment:hover::after,#scope-nocturne .nc-archive-pagination .hl-gallery-segment:focus-visible::after{height:5px}
 #scope-nocturne .nc-archive-pagination .hl-gallery-segment::after{transition:none}
+/* MOB-01.7a — article reading and dialog controls; preserve Reed artwork. */
+@media(max-width:899px){
+#scope-nocturne .nc-drawer-head{padding:8px var(--outer);gap:12px}
+#scope-nocturne .nc-drawer-head span{font-size:24px}
+#scope-nocturne .nc-close{appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);font:400 32px/1 var(--font);-webkit-tap-highlight-color:transparent}
+#scope-nocturne .nc-drawer-body p{font-size:var(--f-body);line-height:1.6}
+#scope-nocturne .nc-drawer-body figcaption,#scope-nocturne .nc-archive-gallery figcaption small{font-size:var(--f-small);line-height:1.45}
+#scope-nocturne .nc-archive-gallery figcaption{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#scope-nocturne .nc-return{font-size:var(--f-small);min-height:52px;gap:12px}
+}
 #scope-materials button{font:inherit;color:inherit;cursor:pointer}
 #scope-materials button:focus-visible{outline:2px solid var(--berry);outline-offset:4px}
 #scope-materials .scene{padding:var(--section) var(--outer);overflow:hidden}
