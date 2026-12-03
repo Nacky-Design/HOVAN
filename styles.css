@@ -638,9 +638,9 @@ body>.mast{position:relative!important}
 #hovan-live-system .hl-looks .hl-look{display:flex;flex-direction:column;aspect-ratio:auto;background:var(--milk)}
 #hovan-live-system .hl-looks .hl-look-media{position:relative;inset:auto;width:100%;height:auto;overflow:visible}
 #hovan-live-system .hl-looks .hl-look-media picture,#hovan-live-system .hl-looks .hl-look-media img{height:auto;object-fit:contain}
-#hovan-live-system .hl-looks .hl-look-copy,#hovan-live-system .hl-looks .hl-reverse .hl-look-copy{position:relative;top:auto;right:auto;left:auto;transform:none;width:100%;padding:var(--sp-6) var(--outer) var(--sp-12);gap:var(--sp-6);background:var(--milk)}
-#hovan-live-system .hl-looks .hl-look h3{font-size:clamp(36px,10vw,48px)}
-#hovan-live-system .hl-looks .hl-lead{font-size:var(--f-body)}
+#hovan-live-system .hl-looks .hl-look-copy,#hovan-live-system .hl-looks .hl-reverse .hl-look-copy{position:relative;top:auto;right:auto;left:auto;transform:none;width:100%;padding:var(--sp-7) var(--outer) var(--sp-12);gap:var(--sp-7);background:var(--milk)}
+#hovan-live-system .hl-looks .hl-look h3{font-size:var(--f-editorial);line-height:1.06}
+#hovan-live-system .hl-looks .hl-lead{font-size:var(--f-lead)}
 #hovan-live-system .hl-looks .hl-product{flex:1 1 128px;padding:6px;gap:8px}
 #hovan-live-system .hl-looks .hl-thumb{width:44px;height:auto}
 #hovan-live-system .hl-looks .hl-product-arrow{display:none}
@@ -665,7 +665,7 @@ body>.mast{position:relative!important}
 #hovan-live-system .chapter-display .kami-phrase{display:block;max-width:19ch}
 #hovan-live-system .chapter-display .hl-content-body{margin:0;line-height:1.55;max-width:52ch;font-size:var(--f-body);color:inherit;align-self:start}
 #hovan-live-system #hl-catalogue .chapter-display,#hovan-live-system #scope-materials #s08 .chapter-display{margin:0}
-@media(max-width:350px){#hovan-live-system .chapter-display{min-block-size:500px}}
+@media(max-width:899px){#hovan-live-system .chapter-display{min-block-size:0;padding-block:var(--sp-14);gap:var(--sp-6)}#hovan-live-system .chapter-display .kami-word,#hovan-live-system #hl-kami-content .kami-word{font-size:var(--f-chapter);line-height:.94}}
 @media(min-width:900px){
 #hovan-live-system .chapter-display{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-6) var(--sp-16);align-items:end;align-content:center;padding-block:var(--sp-20);min-block-size:calc(clamp(128px,17vw,320px) * .8 + var(--sp-6) + 6.2 * var(--f-body) + 2 * var(--sp-20))}
 #hovan-live-system .chapter-display h2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-16);align-items:end}
@@ -844,7 +844,7 @@ body>.mast{position:relative!important}
 #scope-materials .fit{order:3}
 #scope-materials .form-step .gesture-head{grid-row:1}
 #scope-materials .fit-step .gesture-head{grid-row:1}
-#scope-materials .sequence-grid{gap:64px}}
+#scope-materials .sequence-grid{gap:var(--sp-14)}}
 @media (min-width:768px){#scope-materials .fit{grid-column:1;grid-row:2}
 #scope-materials .material{grid-column:3;grid-row:1/3}
 #scope-materials .material img{aspect-ratio:2/3;max-height:520px;object-position:center}
@@ -996,3 +996,13 @@ body>.mast{position:relative!important}
  .look03-mobile-products b{font-size:16px} .look03-mobile-products span{font-size:16px}
  @media(max-width:900px){.look03-section .look03-stage{grid-template-columns:1fr} .look03-media img{height:auto} .look03-copy{padding:28px 20px 34px} .look03-copy h3{font-size:44px;margin-bottom:16px} .look03-lead{font-size:20px;margin-bottom:28px} .look03-items{padding-top:20px}.look03-reference-grid{grid-template-columns:1fr}.look03-mobile-review{grid-template-columns:1fr;gap:20px}}
  @media(max-width:430px){.look03-section .look03-stage{margin-inline:-10px}.look03-copy h3{font-size:40px} .look03-item img{height:108px}.look03-item strong{font-size:16px}.look03-mobile-frame{max-width:100%}}
+
+/* MOB-01.1–2 — approved Editorial C mobile tokens. Desktop values remain unchanged. */
+@media(max-width:899px){
+:root{--f-h2:36px;--f-body:18px;--f-small:16px;--f-lead:20px;--f-editorial:40px;--f-chapter:80px;--outer:20px;--section:72px;--sp-7:28px;--sp-14:56px}
+#hovan-live-system .hl-hero,#hovan-live-system .hl-header{--outer:20px}
+#scope-service .svc-row{padding:16px 0}
+#scope-service .svc-text h3 span{white-space:normal}
+}
+@media(min-width:400px) and (max-width:899px){:root{--outer:24px}}
+@media(max-width:359px){:root{--f-h2:32px;--f-editorial:36px;--f-chapter:64px}}
