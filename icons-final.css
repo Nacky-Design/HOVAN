@@ -12,3 +12,9 @@
 #hl-dialog .look-alternatives summary::marker,#hl-dialog .product-story summary::marker{content:""}
 @media(hover:none){:is(#hovan-live-system .hl-header .hl-icon,#entry .card-fav,#hl-dialog .card-fav,#hl-dialog .hl-detail-favorite,#hl-dialog .hl-dialog-bar #back,#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request]):hover{transform:none;box-shadow:none}}
 @media(prefers-reduced-motion:no-preference){:is(#hovan-live-system .hl-header .hl-icon,#entry .card-fav,#hl-dialog .card-fav,#hl-dialog .hl-detail-favorite,#hl-dialog .hl-dialog-bar #back,#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request],.hovan-kit-icon):active>svg{transform:scale(.92);transition:transform 120ms ease-out}}
+
+/* MOB-01.6d — close glyphs: no visible square, including browser focus state. */
+:is(#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request]){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:50%;outline:0}
+:is(#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request]):is(:hover,:active,:focus){background:transparent!important;border:0!important;box-shadow:none!important;outline:0}
+:is(#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request]):focus-visible{outline:2px solid var(--berry,#8f3156);outline-offset:-5px;border-radius:50%}
+#hl-dialog-title[tabindex="-1"]:focus,#nc-drawerTitle[tabindex="-1"]:focus{outline:none}
