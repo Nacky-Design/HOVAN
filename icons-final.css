@@ -18,3 +18,6 @@
 :is(#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request]):is(:hover,:active,:focus){background:transparent!important;border:0!important;box-shadow:none!important;outline:0}
 :is(#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request]):focus-visible{outline:2px solid var(--berry,#8f3156);outline-offset:-5px;border-radius:50%}
 #hl-dialog-title[tabindex="-1"]:focus,#nc-drawerTitle[tabindex="-1"]:focus{outline:none}
+
+@media(min-width:900px){#hovan-live-system .hl-header .hl-menu{display:none}}
+#hl-dialog .hl-dialog-bar #saved-panel:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
