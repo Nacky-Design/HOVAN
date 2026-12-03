@@ -1114,7 +1114,12 @@ body>.mast{position:relative!important}
 #hl-dialog .hl-detail-heading .hl-detail-description{font-size:var(--f-body);margin:0;line-height:1.4}
 #hl-dialog .hl-detail-heading .hl-detail-favorite{position:absolute;right:var(--outer);top:12px}
 #hl-dialog .hl-detail-heading .product-story summary{min-height:44px;font-size:16px}
-#hl-dialog .is-compact .hl-detail-media{--compact-height:min(39svh,340px);flex:none;height:var(--compact-height)}
+#hl-dialog .is-compact .hl-detail-media{flex:none;width:100%;height:auto;display:block;overflow:visible}
+#hl-dialog .is-compact .hl-detail-gallery{width:100%;max-width:none;height:auto;aspect-ratio:1365/2048;margin:0}
+#hl-dialog .is-compact .hl-detail-photo,#hl-dialog .is-compact .hl-detail-photo img{width:100%;height:100%;object-fit:contain}
+#hl-dialog .hl-detail-layout:not(.is-compact) .hl-detail-gallery{aspect-ratio:auto}
+#hl-dialog .hl-detail-layout:not(.is-compact) .hl-detail-photo{height:auto}
+#hl-dialog .hl-detail-layout:not(.is-compact) .hl-detail-photo img{height:auto;width:100%;object-fit:contain}
 #hl-dialog .hl-detail-layout:not(.is-compact) .hl-detail-gallery{max-width:100%;width:100%;margin:0}
 #hl-dialog .hl-detail-layout .hl-detail-content,#hl-dialog .is-compact .hl-detail-content{flex:none;overflow:visible;padding:16px var(--outer) 48px}
 #hl-dialog .hl-detail-styling{padding-top:0;border:0}
