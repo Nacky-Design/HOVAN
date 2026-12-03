@@ -1134,3 +1134,18 @@ body>.mast{position:relative!important}
 }
 #hl-dialog .current-look{margin:0;font-size:16px;line-height:1.4;color:var(--muted)}
 #hl-dialog .current-look span{display:block;color:var(--ink)}
+
+/* MOB-01.8 — mobile motion, no layout changes, no scroll hijacking. */
+@media(max-width:899px) and (prefers-reduced-motion:no-preference){
+@keyframes hovan-panel-in{from{transform:translateY(24px);opacity:.65}to{transform:translateY(0);opacity:1}}
+@keyframes hovan-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes hovan-story-in{from{opacity:.65;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+#hl-dialog[open],#request-dialog[open]{animation:hovan-panel-in var(--motion-panel) var(--ease) both}
+#scope-nocturne .nc-drawer[open]{animation:hovan-story-in var(--motion-panel) var(--ease) both}
+#hl-dialog[open]::backdrop,#request-dialog[open]::backdrop,#scope-nocturne .nc-drawer[open]::backdrop{animation:hovan-backdrop-in 280ms ease-out both}
+#hl-dialog .hl-related-product{transition:border-color var(--motion-ui) var(--ease),outline-color var(--motion-ui) var(--ease)}
+:is(#hl-catalogue,#hl-dialog) .hl-gallery-segment::after{transition:height var(--motion-micro) var(--ease),background var(--motion-micro) var(--ease)}
+#hl-dialog .hl-detail-photo,#entry .product-media>.card-main{overflow:hidden}
+#hl-dialog .hl-detail-heading details[open]>p,#s04-story:not([hidden])>p{animation:hovan-story-in 280ms var(--ease) both}
+}
+@media(prefers-reduced-motion:reduce){#hl-dialog,#request-dialog,#scope-nocturne .nc-drawer{animation:none!important}}
