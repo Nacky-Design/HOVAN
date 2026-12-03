@@ -1,0 +1,45 @@
+name: Unpack HOVAN static prototype
+on:
+  push:
+    branches: [gh-pages]
+    paths: ['.github/workflows/unpack-hovan.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and extract archive
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, tempfile, shutil
+          root=pathlib.Path.cwd()
+          allowed={'index.html','styles.css','styles-final.css','app.js','interactions.js','ui-kit.js'}
+          with tempfile.TemporaryDirectory() as tmp:
+              dest=pathlib.Path(tmp)
+              with zipfile.ZipFile('HOVAN_repository_ready.zip') as z:
+                  for entry in z.infolist():
+                      p=pathlib.PurePosixPath(entry.filename)
+                      if p.is_absolute() or '..' in p.parts or (entry.external_attr >> 16) & 0o170000 == 0o120000:
+                          raise ValueError('Unsafe archive entry')
+                  z.extractall(dest)
+              candidates=list(dest.rglob('index.html'))
+              candidates=[p.parent for p in candidates if all((p.parent/f).is_file() for f in allowed) and (p.parent/'assets/images').is_dir()]
+              assert len(candidates)==1, candidates
+              src=candidates[0]
+              assert len(list((src/'assets/images').glob('*'))) >= 142
+              for f in allowed:
+                  shutil.copy2(src/f,root/f)
+              shutil.copytree(src/'assets',root/'assets',dirs_exist_ok=True)
+          PY
+          node --check app.js
+          node --check interactions.js
+          node --check ui-kit.js
+          git add index.html styles.css styles-final.css app.js interactions.js ui-kit.js assets
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Unpack HOVAN repository-ready static prototype"
+          git push origin HEAD:gh-pages
