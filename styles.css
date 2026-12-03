@@ -626,11 +626,15 @@ body>.mast{position:relative!important}
 }
 @media(min-width:900px) and (max-width:1199px){#hovan-live-system .hl-looks .hl-look-copy{padding:20px;gap:16px}#hovan-live-system .hl-looks .hl-products{gap:4px}#hovan-live-system .hl-looks .hl-product{flex:1 1 140px;gap:8px;padding:4px}#hovan-live-system .hl-looks .hl-thumb{width:44px;height:auto}#hovan-live-system .hl-looks .hl-product-arrow{display:none}#hovan-live-system .hl-hero h1{font-size:clamp(56px,7.5vw,90px)}}
 @media(max-width:899px){
-#hovan-live-system .hl-header{position:relative;background:var(--paper)}
-#hovan-live-system .hl-hero{aspect-ratio:auto;background:var(--milk)}
-#hovan-live-system .hl-hero>img{position:relative;inset:auto;width:100%;height:auto;object-fit:contain}
-#hovan-live-system .hl-hero-content{position:relative;left:auto;top:auto;transform:none;width:100%;padding:var(--sp-8) var(--outer) var(--sp-12);background:var(--milk)}
-#hovan-live-system .hl-hero h1{font-size:clamp(50px,13.5vw,76px)}
+/* MOB-01.3a — mobile hero crop, original photograph, integrated overlay. */
+#hovan-live-system .hl-header{position:absolute;inset:0 0 auto;z-index:8;background:transparent;padding:12px var(--outer);color:var(--ink)}
+#hovan-live-system .hl-hero{aspect-ratio:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:#e9d8ca}
+#hovan-live-system .hl-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% center;z-index:-1}
+#hovan-live-system .hl-hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(244,241,236,.78) 0%,rgba(244,241,236,0) 17%,rgba(244,241,236,0) 45%,rgba(32,29,28,.25) 62%,rgba(32,29,28,.78) 100%)}
+#hovan-live-system .hl-hero-content{position:relative;left:auto;top:auto;transform:none;width:100%;padding:96px var(--outer) max(28px,env(safe-area-inset-bottom));background:transparent;color:var(--inverse);z-index:2}
+#hovan-live-system .hl-hero h1{font-size:clamp(48px,15.4vw,64px);line-height:1.02;margin-bottom:16px}
+#hovan-live-system .hl-hero-content>p{font-size:20px;line-height:1.35;max-width:25ch;margin-bottom:24px}
+#hovan-live-system .hl-hero .btn{min-height:52px;width:100%;max-width:400px;background:var(--berry-deep);border-color:var(--berry-deep);color:white}
 #hovan-live-system .hl-looks .hl-look{display:flex;flex-direction:column;aspect-ratio:auto;background:var(--milk)}
 #hovan-live-system .hl-looks .hl-look-media{position:relative;inset:auto;width:100%;height:auto;overflow:visible}
 #hovan-live-system .hl-looks .hl-look-media picture,#hovan-live-system .hl-looks .hl-look-media img{height:auto;object-fit:contain}
