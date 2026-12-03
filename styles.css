@@ -904,9 +904,25 @@ body>.mast{position:relative!important}
 #scope-materials .sequence .gesture-head p{max-width:none}}
 @media (min-width:1200px){#scope-materials .sequence-grid{column-gap:40px}
 #scope-materials .material img{max-height:570px}}
-@media (max-width:767px){#scope-materials .fit-step .gesture-head{grid-row:auto}
-#scope-materials .fit-step figure{grid-row:1}
-#scope-materials .cta-preview{margin-bottom:0}}
+/* MOB-01.7b — from detail to silhouette: progressive media scale, two editorial axes. */
+@media (max-width:899px){
+#scope-materials .sequence-grid{grid-template-columns:minmax(0,1fr);gap:var(--sp-14);align-items:start}
+#scope-materials .material-step,#scope-materials .form-step,#scope-materials .fit-step{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;grid-row:auto;gap:var(--sp-5);align-items:start}
+#scope-materials .material-step figure,#scope-materials .form-step figure,#scope-materials .fit-step figure{grid-row:1;align-self:start;max-width:none}
+#scope-materials .material-step .gesture-head,#scope-materials .form-step .gesture-head,#scope-materials .fit-step .gesture-head{grid-row:2;padding:0}
+#scope-materials .material-step figure{width:64%;justify-self:start}
+#scope-materials .material-step figure img{aspect-ratio:1;object-fit:cover;max-height:none}
+#scope-materials .material-step .gesture-head{width:88%}
+#scope-materials .form-step figure{width:84%;justify-self:end}
+#scope-materials .form-step figure img{aspect-ratio:4/5;object-fit:cover;max-height:none}
+#scope-materials .form-step .gesture-head{width:88%;justify-self:end}
+#scope-materials .fit-step figure{width:calc(100% + 2 * var(--outer));margin-inline:calc(-1 * var(--outer));justify-self:center}
+#scope-materials .fit-step figure img{aspect-ratio:auto;object-fit:contain;height:auto;max-height:none}
+#scope-materials .fit-step .gesture-head{width:100%}
+#scope-materials .sequence .gesture-head p{font-size:var(--f-body);line-height:1.55;max-width:40ch}
+#scope-materials .fit-step .btn{margin-top:var(--sp-4);min-height:48px;font-size:var(--f-small)}
+#scope-materials .cta-preview{margin-bottom:0}
+}
 #scope-service button{font:inherit;color:inherit;cursor:pointer}
 #scope-service button:focus-visible{outline:2px solid var(--berry);outline-offset:4px}
 #scope-service .service{background:var(--milk);padding:var(--section) var(--outer)}
