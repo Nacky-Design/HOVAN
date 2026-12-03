@@ -1,0 +1,38 @@
+/* R-06.4 — mobile axis consistency only. No desktop declarations. */
+@media(max-width:899px){
+/* The root UI Kit gutter owns the page; no local 20px overrides at 400px+. */
+#hovan-live-system .hl-hero,#hovan-live-system .hl-header{--outer:inherit}
+#hovan-live-system .hl-header{padding-inline:var(--outer)}
+#hovan-live-system .hl-hero-content{padding-inline:var(--outer)}
+#hovan-live-system .hl-hero .btn{max-width:none}
+/* Shared chapter typography: longest word determines the safe common scale. */
+#hovan-live-system{--mobile-chapter-size:min(var(--f-chapter),calc((100vw - 2 * var(--outer)) / 5.35))}
+#hovan-live-system #hl-kami-content,#hovan-live-system #hl-catalogue,#hovan-live-system #scope-materials #s08{padding-inline:var(--outer);min-width:0}
+#hovan-live-system #hl-kami-content .chapter-display,#hovan-live-system #hl-catalogue .chapter-display,#hovan-live-system #scope-materials #s08 .chapter-display{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;gap:var(--sp-6);padding:var(--sp-14) 0;min-block-size:0;margin:0}
+#hovan-live-system #hl-kami-content .chapter-display h2,#hovan-live-system #hl-catalogue .chapter-display h2,#hovan-live-system #scope-materials #s08 .chapter-display h2{display:grid;grid-column:1;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);margin:0;padding:0;min-width:0;max-width:100%;text-align:left}
+#hovan-live-system #hl-kami-content .kami-word,#hovan-live-system #hl-catalogue .hl-catalogue-header .kami-word,#hovan-live-system #scope-materials #s08 .kami-word{font-size:var(--mobile-chapter-size);font-weight:400;letter-spacing:-.07em;line-height:.94;white-space:nowrap}
+#hovan-live-system #hl-kami-content .chapter-display .hl-content-body,#hovan-live-system #hl-catalogue .chapter-display .hl-content-body,#hovan-live-system #scope-materials #s08 .chapter-display .hl-content-body{grid-column:1;min-width:0;width:100%;max-width:none;margin:0;padding:0;text-align:left}
+/* Collection header and card frames share the same outer edges. */
+#hovan-live-system #hl-catalogue #entry{width:100%;min-width:0;margin:0;padding:0;grid-template-columns:minmax(0,1fr)}
+#hovan-live-system #hl-catalogue #entry .product{width:100%;min-width:0;margin:0}
+#hovan-live-system #hl-catalogue #entry .card-info{padding-inline:0;width:100%;text-align:left;justify-items:start}
+#hovan-live-system #hl-catalogue #entry .card-info small{text-align:left}
+/* Editorial right axis is deliberate in Look 02; do not flatten the composition. */
+#hovan-live-system .hl-looks .hl-look-head,#hovan-live-system .hl-looks .hl-products{padding-inline:var(--outer);min-width:0}
+#hovan-live-system .hl-looks #hl-look-02 .hl-look-head{text-align:right}
+#hovan-live-system .hl-looks #hl-look-02 .hl-lead{margin-inline-start:auto;margin-inline-end:0}
+#hovan-live-system .hl-looks .hl-product{min-width:0}
+#hovan-live-system #scope-hishat .hishat .copy,#hovan-live-system #scope-kami-story .d,#hovan-live-system #scope-nocturne .nc-story-content,#hovan-live-system #scope-service .service,#hovan-live-system #scope-finale .final,#hovan-live-system #scope-finale .footer{padding-inline:var(--outer)}
+/* In Details, copy follows the corresponding left/right editorial axis. */
+#hovan-live-system #scope-materials .material-step .gesture-head{justify-self:start;text-align:left}
+#hovan-live-system #scope-materials .form-step .gesture-head{justify-self:end;text-align:right}
+#hovan-live-system #scope-materials .form-step .gesture-head p{margin-inline-start:auto}
+#hovan-live-system #scope-materials .fit-step .gesture-head{width:100%;justify-self:start;text-align:left}
+#hovan-live-system #scope-materials .fit-step .btn{padding-inline:0}
+/* Deliberately centred Story artwork and full-bleed photographs remain unchanged. */
+#scope-nocturne .nc-drawer-body{padding-inline:var(--outer)}
+#hl-dialog .hl-detail-heading,#hl-dialog .hl-detail-layout .hl-detail-content,#hl-dialog .is-compact .hl-detail-content,#hl-dialog .r063-selection-body,#hl-dialog .saved-view{padding-inline:var(--outer)}
+#hl-dialog .hl-detail-heading h3{padding-inline:0;max-width:100%;overflow-wrap:normal}
+#hl-dialog .hl-dialog-bar{padding-inline:var(--outer)}
+#request-dialog .request-head,#request-dialog .request-body{padding-inline:var(--outer)}
+}
