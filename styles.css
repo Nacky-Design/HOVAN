@@ -954,15 +954,16 @@ body>.mast{position:relative!important}
 #hl-dialog .hl-related-product .related-detail{font-size:16px}
 #hl-dialog .hl-detail-photo{touch-action:pan-y}
 }
-@media(min-width:375px) and (max-width:899px){
-#hl-catalogue #entry{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
-#entry .card-info strong{font-size:20px;line-height:1.2;overflow-wrap:anywhere}
-#entry .card-info small{font-size:16px;line-height:1.35}
-#entry .card-related{left:4px;gap:4px;bottom:48px}
-#entry .card-related button{width:44px;min-height:44px;opacity:1}
-#entry .card-related img{height:44px;object-fit:contain}
-#entry .card-fav{top:4px;right:4px;width:44px;min-width:44px;height:44px}
-#entry .hl-detail-progress{bottom:4px;left:4px;right:4px}
+/* MOB-01.5b — editorial catalogue: one full-width card on mobile. */
+@media(max-width:899px){
+#hl-catalogue #entry{grid-template-columns:minmax(0,1fr);gap:var(--sp-10) 0}
+#entry .card-info strong{font-size:var(--f-h4);line-height:1.2;overflow-wrap:anywhere}
+#entry .card-info small{font-size:var(--f-small);line-height:1.35}
+#entry .card-related{left:8px;gap:8px;bottom:64px}
+#entry .card-related button{width:56px;min-height:48px;opacity:1}
+#entry .card-related img{height:auto;aspect-ratio:2/3;object-fit:contain}
+#entry .card-fav{top:8px;right:8px;width:48px;min-width:48px;height:48px}
+#entry .hl-detail-progress{bottom:8px;left:12px;right:12px}
 }
 
 
