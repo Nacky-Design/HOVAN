@@ -1,0 +1,14 @@
+/* MOB-01.10c — icon primitives, 24px glyph / 48px hit target. */
+:is(#hovan-live-system .hl-header .hl-icon,#entry .card-fav,#hl-dialog .card-fav,#hl-dialog .hl-detail-favorite,#hl-dialog .hl-dialog-bar #back,#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request],.hovan-kit-icon){appearance:none;-webkit-appearance:none;box-sizing:border-box;display:grid;place-items:center;flex:none;width:48px;height:48px;min-width:48px;padding:0;line-height:0;gap:0;border:0;box-shadow:none;transform:none;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#hovan-live-system .hl-header .hl-icon,#hl-dialog .hl-dialog-bar #back,#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request],.hovan-kit-icon){border-radius:0;background:transparent}
+:is(#entry .card-fav,#hl-dialog .card-fav,#hl-dialog .hl-detail-favorite){border-radius:50%;background:var(--paper,#f5f3ef)}
+:is(#hovan-live-system .hl-header .hl-icon,#entry .card-fav,#hl-dialog .card-fav,#hl-dialog .hl-detail-favorite,#hl-dialog .hl-dialog-bar #back,#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request],.hovan-kit-icon)>svg{display:block;width:24px;height:24px;margin:0;flex:none;stroke:currentColor;stroke-width:1.5}
+:is(#hovan-live-system .hl-header .hl-icon,#entry .card-fav,#hl-dialog .card-fav,#hl-dialog .hl-detail-favorite,#hl-dialog .hl-dialog-bar #back,#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request],.hovan-kit-icon):focus-visible{outline:2px solid var(--berry,#8f3156);outline-offset:2px}
+#hovan-live-system .hl-header .hl-actions{align-items:center;gap:4px}
+#hovan-live-system #saved-entry{position:relative}
+#hovan-live-system #saved-entry .heart-icon{fill:none}
+#hovan-live-system #saved-entry i:empty{display:none}
+#hl-dialog .look-alternatives summary::-webkit-details-marker,#hl-dialog .product-story summary::-webkit-details-marker{display:none}
+#hl-dialog .look-alternatives summary::marker,#hl-dialog .product-story summary::marker{content:""}
+@media(hover:none){:is(#hovan-live-system .hl-header .hl-icon,#entry .card-fav,#hl-dialog .card-fav,#hl-dialog .hl-detail-favorite,#hl-dialog .hl-dialog-bar #back,#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request]):hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:no-preference){:is(#hovan-live-system .hl-header .hl-icon,#entry .card-fav,#hl-dialog .card-fav,#hl-dialog .hl-detail-favorite,#hl-dialog .hl-dialog-bar #back,#hl-dialog .hl-dialog-bar #close,#scope-nocturne .nc-close,#request-dialog [data-close-request],.hovan-kit-icon):active>svg{transform:scale(.92);transition:transform 120ms ease-out}}
