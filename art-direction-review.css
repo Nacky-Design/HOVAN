@@ -1,5 +1,5 @@
 /* R-06.2 isolated candidate */
-#hovan-live-system .hl-logo{font-family:var(--font);font-weight:600;letter-spacing:.115em;line-height:1;color:var(--ink)}
+#hovan-live-system .hl-logo{font-family:'Manrope',var(--font);font-weight:600;letter-spacing:.085em;line-height:1;color:var(--ink)}
 #hovan-live-system .hl-nav a{font-family:var(--font);font-weight:500;text-transform:uppercase;letter-spacing:.035em;color:var(--ink);border-bottom:1px solid transparent;transition:color var(--motion-ui) var(--ease),border-color var(--motion-ui) var(--ease)}
 #hovan-live-system .hl-nav a:hover{color:var(--berry-deep);border-bottom-color:var(--berry-deep)}
 #hovan-live-system .hl-nav a:focus-visible,#hovan-live-system .r062-header-cta:focus-visible,#hovan-live-system .r062-mobile-contact:focus-visible{outline:1px solid var(--berry);outline-offset:4px}
@@ -12,7 +12,7 @@
 @media(min-width:900px){
 #hovan-live-system .hl-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2.3vw,40px);padding:20px var(--outer);background:transparent}
 #hovan-live-system .hl-header .hl-menu{display:none!important}
-#hovan-live-system .hl-logo{font-size:clamp(30px,3vw,48px);justify-self:start}
+#hovan-live-system .hl-logo{font-size:clamp(28px,2.22vw,36px);justify-self:start}
 #hovan-live-system .hl-nav{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,44px)}
 #hovan-live-system .hl-nav a{font-size:clamp(16px,1.25vw,20px);white-space:nowrap}
 #hovan-live-system .hl-header .hl-actions{display:flex;justify-content:flex-end;gap:12px}
@@ -39,7 +39,7 @@
 #hovan-live-system .hl-header .hl-actions{gap:4px}
 #hovan-live-system .hl-header .r062-header-cta{padding-inline:12px}
 #hovan-live-system .hl-nav{gap:16px}
-#hovan-live-system .hl-logo{font-size:30px}
+#hovan-live-system .hl-logo{font-size:28px}
 #hovan-live-system .hl-looks .hl-look-copy{gap:16px}
 #hovan-live-system .hl-looks .hl-product{padding:4px}
 #hovan-live-system .hl-looks .hl-thumb{width:96px}
