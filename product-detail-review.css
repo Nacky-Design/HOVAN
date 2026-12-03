@@ -1,7 +1,5 @@
 /* R-06.1 — Product Detail UX Integrity: stable options, single state owner. */
-#hl-dialog .hl-dialog-inner:has(.hl-detail-layout) .hl-dialog-bar{justify-content:flex-end}
-#hl-dialog .hl-dialog-inner:has(.hl-detail-layout) .hl-dialog-bar>span,
-#hl-dialog .hl-dialog-inner:has(.hl-detail-layout) .hl-dialog-bar>#back{display:none!important}
+#hl-dialog .hl-dialog-inner:has(.hl-detail-layout)>.hl-dialog-bar{display:none!important}
 #hl-dialog .hl-detail-heading h3{overflow-wrap:normal;word-break:normal}
 #hl-dialog .hl-detail-styling{gap:12px}
 #hl-dialog .current-look{margin:0;font-size:var(--f-small);line-height:1.45;color:var(--ink);min-height:1.45em}
@@ -11,9 +9,7 @@
 #hl-dialog .r061-related-product .related-copy{min-width:0;display:flex;flex-direction:column;gap:4px;padding:0}
 #hl-dialog .r061-related-product strong{font-size:var(--f-small);font-weight:500;overflow-wrap:anywhere}
 #hl-dialog .r061-related-product small{font-size:var(--f-small);color:var(--muted)}
-#hl-dialog .r061-related-product .related-check{position:absolute;right:6px;top:6px;color:var(--berry);visibility:hidden;pointer-events:none}
 #hl-dialog .hl-detail-related>.r061-related-product[aria-pressed="true"]{background:color-mix(in srgb,var(--berry) 12%,var(--paper));color:var(--ink)}
-#hl-dialog .r061-related-product[aria-pressed="true"] .related-check{visibility:visible}
 @media(hover:hover) and (pointer:fine){
 #hl-dialog .hl-detail-related>.r061-related-product[aria-pressed="false"]:hover{background:color-mix(in srgb,var(--berry) 5%,var(--paper))}
 #hl-dialog .hl-detail-related>.r061-related-product[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--berry) 16%,var(--paper))}
@@ -21,8 +17,6 @@
 #hl-dialog .hl-detail-related>.r061-related-product:focus-visible{outline:1px solid var(--berry);outline-offset:2px}
 #hl-dialog .hl-detail-related>.r061-related-product:active:not([aria-disabled="true"]){background:color-mix(in srgb,var(--berry) 20%,var(--paper))}
 #hl-dialog .hl-detail-related>.r061-related-product[aria-disabled="true"]{cursor:default}
-#hl-dialog .styling-reset{min-height:44px;width:fit-content}
-#hl-dialog .styling-reset:disabled{visibility:hidden;pointer-events:none}
 #hl-dialog .styling-photo{display:none}
 #hl-dialog .look-cta[hidden]{display:none!important}
 #hl-dialog .product-story{margin:0;padding:0}
@@ -33,7 +27,6 @@
 #hl-dialog .story-reveal[data-open="true"]{grid-template-rows:1fr}
 #hl-dialog .story-reveal-inner{min-height:0;overflow:hidden}
 #hl-dialog .story-reveal-inner p{margin:0 0 12px;font-size:var(--f-body);line-height:1.55}
-#hl-dialog .story-trigger:focus-visible,#hl-dialog .styling-photo:focus-visible,#hl-dialog .styling-reset:focus-visible{outline:1px solid var(--berry);outline-offset:2px}
 @media(max-width:899px){
 #hl-dialog .hl-detail-related>.r061-related-product{grid-template-columns:48px minmax(0,1fr);min-height:88px;padding:8px;gap:6px}
 #hl-dialog .hl-detail-related>.r061-related-product img{width:48px;height:72px}
@@ -50,13 +43,18 @@
 
 #hl-dialog .r061-related-product[aria-disabled="true"]{cursor:default}
 #hl-dialog .product-story .story-trigger:hover{color:var(--ink)}
-#hl-dialog .r061-related-product .related-copy{padding-right:12px}
 #hl-dialog .hl-detail-related>.r061-related-product{height:100%;min-height:112px}
 @media(max-width:899px){#hl-dialog .hl-detail-related>.r061-related-product{min-height:100px}}
 
-#hl-dialog .r061-complete-looks summary{cursor:pointer;color:var(--berry);min-height:44px;align-content:center;font-size:var(--f-small)}
-#hl-dialog .r061-complete-looks>div{display:grid;gap:4px}
-#hl-dialog .r061-look-choice{border:0;background:transparent;color:var(--ink);min-height:44px;padding:8px;text-align:left;font:400 var(--f-small)/1.35 var(--font);cursor:pointer}
-#hl-dialog .r061-look-choice[aria-pressed="true"]{background:color-mix(in srgb,var(--berry) 12%,var(--paper))}
-@media(hover:hover){#hl-dialog .r061-look-choice:hover{background:color-mix(in srgb,var(--berry) 8%,var(--paper))}}
-#hl-dialog .r061-look-choice:focus-visible{outline:1px solid var(--berry);outline-offset:2px}
+
+/* R-06.1 review polish: no header over the media; product actions share the information column. */
+#hl-dialog .r061-heading-line{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#hl-dialog .r061-heading-line>.hl-detail-type{padding:0;min-width:0}
+#hl-dialog .r061-product-actions{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:none}
+#hl-dialog .r061-product-actions .hl-detail-favorite,#hl-dialog .r061-product-actions .r061-close{position:static;inset:auto;display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;min-height:48px;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;cursor:pointer;transform:none}
+#hl-dialog .r061-product-actions button svg{width:24px;height:24px;display:block}
+#hl-dialog .r061-product-actions button:focus-visible,#hl-dialog .story-trigger:focus-visible,#hl-dialog .styling-photo:focus-visible{outline:1px solid var(--berry);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){#hl-dialog .r061-product-actions button:hover{background:color-mix(in srgb,var(--berry) 5%,var(--paper))}}
+#hl-dialog .hl-detail-heading h3{padding-right:0}
+@media(min-width:900px){#hl-dialog .hl-detail-layout{grid-template-columns:min(48%,calc(100dvh * 1365 / 2048)) minmax(0,1fr)}}
+@media(max-width:899px){#hl-dialog .hl-detail-media{scroll-margin-top:0}#hl-dialog .hl-detail-heading{padding-top:8px}}
