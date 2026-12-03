@@ -533,9 +533,12 @@ body>.mast{position:relative!important}
 #hl-dialog .product-story summary::after{content:"";width:8px;height:8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-right:4px}
 #hl-dialog .product-story[open] summary::after{transform:rotate(225deg)}
 #hl-dialog .product-story p{margin:0 0 var(--sp-3);font-size:var(--f-body);line-height:1.55}
-#hl-dialog .look-mode{display:flex;flex-wrap:wrap;gap:8px}
-#hl-dialog .look-mode button,#hl-dialog .link-action{min-height:48px;background:transparent;border:1px solid var(--line);color:var(--ink);padding:6px 12px;font-size:16px;text-align:left}
-#hl-dialog .look-mode [aria-pressed=true]{border-color:var(--berry);color:var(--berry);background:rgba(143,49,86,.06)}
+#hl-dialog .look-mode{position:absolute;z-index:3;top:12px;right:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#hl-dialog .link-action{min-height:48px;background:transparent;border:1px solid var(--line);color:var(--ink);padding:6px 12px;font-size:16px;text-align:left}
+#hl-dialog .look-mode button{min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);font:500 16px/1.25 var(--font);text-align:left;touch-action:manipulation}
+#hl-dialog .look-mode button svg{display:block;flex:none;visibility:hidden}
+#hl-dialog .look-mode button[aria-pressed=true] svg{visibility:visible}
+#hl-dialog .look-mode [aria-pressed=true]{border-color:var(--berry);color:var(--inverse);background:var(--berry)}
 #hl-dialog .link-action{border:0;color:var(--berry);padding:6px 0;text-decoration:underline;text-underline-offset:4px}
 #hl-dialog .mobile-jump,#hl-dialog .mobile-style{display:none}
 #hl-dialog .look-alternatives{padding-top:var(--sp-2)}
