@@ -169,29 +169,26 @@ html{scroll-padding-top:calc(var(--r09-header-height) + 8px)}
 .r09-flying-heart svg{display:block;width:100%;height:100%;fill:currentColor;stroke:currentColor;stroke-width:var(--r09-icon-stroke)}
 @media(prefers-reduced-motion:reduce){#hovan-live-system .hl-header{transition:none}}
 
-/* Continuous overlap: native scroll, outgoing panel moves at 20% of incoming speed.
-   Transform only downward relative to natural flow, so no blank strip can open. */
+/* Stable overlap: fixed layout overlap, native scrolling, independent bounded transform.
+   No sticky positioning, layout writes, scroll interception or feedback from transformed rectangles. */
 @media(min-width:900px) and (prefers-reduced-motion:no-preference){
-#hovan-live-system .hl-looks .hl-look{position:relative;top:auto;transform:translate3d(0,var(--r09-overlap,0px),0);margin-block:0}
-#hovan-live-system .hl-looks{display:block;gap:0;overflow:clip}
+#hovan-live-system .hl-looks .hl-look{position:relative;top:auto;transform:translate3d(0,var(--r09-overlap,0px),0);margin-block:0;transition:none;overflow:hidden;overflow-anchor:none}
+#hovan-live-system .hl-looks .hl-look+.hl-look{margin-top:calc(-1 * var(--r09-overlap-size,0px))}
+#hovan-live-system .hl-looks{display:block;gap:0;overflow:clip;overflow-anchor:none}
+#hovan-live-system .hl-looks .hl-look-media,#hovan-live-system .hl-looks .hl-look-head,#hovan-live-system .hl-looks .hl-products{animation:none!important;opacity:1;transform:none}
 }
-@media(min-width:900px){#hovan-live-system .hl-looks .hl-look{scroll-margin-top:0}}
 </style><script id="r09-runtime">
 (()=>{const header=document.querySelector('#hovan-live-system .hl-header'),hero=document.querySelector('#hl-hero'),looks=[...document.querySelectorAll('.hl-looks .hl-look')],target=document.querySelector('#saved-entry'),count=document.querySelector('#hl-heart-count');if(!header||!hero||!target||!count)return;
 const wide=matchMedia('(min-width:900px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');let pending=false,headerHeight=header.offsetHeight,queuedPulse=false;const root=document.documentElement;
+const group=looks[0]?.parentElement;let geometry=[],overlap=0;
 function measure(){headerHeight=header.offsetHeight;root.style.setProperty('--r09-header-height',headerHeight+'px');schedule()}
-function update(){pending=false;header.classList.toggle('r09-scrolled',window.scrollY>24);
-if(!wide.matches||reduce.matches){looks.forEach(el=>el.style.removeProperty('--r09-overlap'));return}
-const natural=looks.map(el=>{const r=el.getBoundingClientRect(),shift=parseFloat(el.style.getPropertyValue('--r09-overlap'))||0;return {top:r.top-shift,height:r.height}});
-looks.forEach((el,i)=>{const current=natural[i],next=natural[i+1];if(!next){el.style.removeProperty('--r09-overlap');return}
-const start=headerHeight-12;const travelled=Math.max(0,start-current.top);const shift=travelled*.8;
-// Start slowing as the panel reaches the header; keep moving throughout the overlap.
-// Once the next panel covers the entire outgoing panel, freeze only its invisible transform.
-const hiddenAfter=Math.max(0,current.height+start+24);
-el.style.setProperty('--r09-overlap',Math.min(shift,hiddenAfter*.8)+'px')})
+function layout(){if(!group)return;const active=wide.matches&&!reduce.matches;overlap=active?Math.min(140,Math.round(innerHeight*.14)):0;group.style.setProperty('--r09-overlap-size',overlap+'px');geometry=looks.map(el=>({top:el.offsetTop,height:el.offsetHeight}));schedule()}
+function update(){pending=false;header.classList.toggle('r09-scrolled',window.scrollY>24);if(!wide.matches||reduce.matches||!group||!geometry.length){looks.forEach(el=>el.style.removeProperty('--r09-overlap'));return}
+const top=group.getBoundingClientRect().top;const viewport=innerHeight;const values=geometry.map((g,i)=>{if(i===geometry.length-1)return 0;const nextTop=top+geometry[i+1].top;const distance=Math.max(0,viewport-nextTop);return Math.min(overlap,distance*.20)});
+looks.forEach((el,i)=>{const value=values[i].toFixed(2)+'px';if(el.style.getPropertyValue('--r09-overlap')!==value)el.style.setProperty('--r09-overlap',value)})
 }
 function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
-addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure,{passive:true});if('ResizeObserver'in window)new ResizeObserver(measure).observe(header);wide.addEventListener?.('change',schedule);reduce.addEventListener?.('change',schedule);measure();
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{measure();layout()},{passive:true});if('ResizeObserver'in window){new ResizeObserver(measure).observe(header);if(group)new ResizeObserver(layout).observe(group)}wide.addEventListener?.('change',layout);reduce.addEventListener?.('change',layout);measure();layout();
 function pulse(el){if(!el||reduce.matches||!el.animate)return;el.animate([{transform:'scale(1)'},{transform:'scale(1.13)',offset:.45},{transform:'scale(1)'}],{duration:260,easing:'ease-out'})}
 function fly(from){const icon=target.querySelector('svg'),end=icon?.getBoundingClientRect();if(!end||reduce.matches)return;const x=from.left+from.width/2-12,y=from.top+from.height/2-12,dx=end.left+end.width/2-12-x,dy=end.top+end.height/2-12-y;const el=document.createElement('span');el.className='r09-flying-heart';el.setAttribute('aria-hidden','true');el.style.left=x+'px';el.style.top=y+'px';el.innerHTML=icon.outerHTML;document.body.append(el);const a=el.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+dx*.40+'px,'+(dy*.40-40)+'px) scale(.8)',opacity:1,offset:.45},{transform:'translate('+dx+'px,'+dy+'px) scale(.45)',opacity:.15}],{duration:560,easing:'cubic-bezier(.22,.65,.35,1)',fill:'forwards'});a.onfinish=()=>{el.remove();pulse(icon)};a.oncancel=()=>el.remove()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b||b.getAttribute('aria-pressed')==='true'||b.disabled)return;const before=Number(count.textContent)||0,from=(b.querySelector('svg')||b).getBoundingClientRect(),dialog=b.closest('dialog[open]');queueMicrotask(()=>{if((Number(count.textContent)||0)<=before)return;if(dialog){pulse(b.querySelector('svg'));queuedPulse=true}else fly(from)})},true);
