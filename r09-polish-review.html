@@ -169,13 +169,26 @@ html{scroll-padding-top:calc(var(--r09-header-height) + 8px)}
 .r09-flying-heart svg{display:block;width:100%;height:100%;fill:currentColor;stroke:currentColor;stroke-width:var(--r09-icon-stroke)}
 @media(prefers-reduced-motion:reduce){#hovan-live-system .hl-header{transition:none}}
 
-/* Native continuous scroll: no sticky dwell, no scroll interception, no transforms. */
-@media(min-width:900px){#hovan-live-system .hl-looks .hl-look{position:relative;top:auto;transform:none;margin-block:0}#hovan-live-system .hl-looks{display:block;gap:0}}
+/* Continuous overlap: native scroll, outgoing panel moves at 20% of incoming speed.
+   Transform only downward relative to natural flow, so no blank strip can open. */
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){
+#hovan-live-system .hl-looks .hl-look{position:relative;top:auto;transform:translate3d(0,var(--r09-overlap,0px),0);margin-block:0}
+#hovan-live-system .hl-looks{display:block;gap:0;overflow:clip}
+}
+@media(min-width:900px){#hovan-live-system .hl-looks .hl-look{scroll-margin-top:0}}
 </style><script id="r09-runtime">
 (()=>{const header=document.querySelector('#hovan-live-system .hl-header'),hero=document.querySelector('#hl-hero'),looks=[...document.querySelectorAll('.hl-looks .hl-look')],target=document.querySelector('#saved-entry'),count=document.querySelector('#hl-heart-count');if(!header||!hero||!target||!count)return;
 const wide=matchMedia('(min-width:900px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');let pending=false,headerHeight=header.offsetHeight,queuedPulse=false;const root=document.documentElement;
 function measure(){headerHeight=header.offsetHeight;root.style.setProperty('--r09-header-height',headerHeight+'px');schedule()}
-function update(){pending=false;header.classList.toggle('r09-scrolled',window.scrollY>24);if(!wide.matches||reduce.matches){looks.forEach(el=>el.style.removeProperty('--r09-drift'));return}
+function update(){pending=false;header.classList.toggle('r09-scrolled',window.scrollY>24);
+if(!wide.matches||reduce.matches){looks.forEach(el=>el.style.removeProperty('--r09-overlap'));return}
+const natural=looks.map(el=>{const r=el.getBoundingClientRect(),shift=parseFloat(el.style.getPropertyValue('--r09-overlap'))||0;return {top:r.top-shift,height:r.height}});
+looks.forEach((el,i)=>{const current=natural[i],next=natural[i+1];if(!next){el.style.removeProperty('--r09-overlap');return}
+const start=headerHeight-12;const travelled=Math.max(0,start-current.top);const shift=travelled*.8;
+// Start slowing as the panel reaches the header; keep moving throughout the overlap.
+// Once the next panel covers the entire outgoing panel, freeze only its invisible transform.
+const hiddenAfter=Math.max(0,current.height+start+24);
+el.style.setProperty('--r09-overlap',Math.min(shift,hiddenAfter*.8)+'px')})
 }
 function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure,{passive:true});if('ResizeObserver'in window)new ResizeObserver(measure).observe(header);wide.addEventListener?.('change',schedule);reduce.addEventListener?.('change',schedule);measure();
