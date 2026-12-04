@@ -137,5 +137,18 @@ document.addEventListener('visibilitychange',sync);if(reduce.addEventListener)re
 #hl-dialog .hl-detail-photo .hl-gallery-segment:hover::after,#hl-dialog .hl-detail-photo .hl-gallery-segment:focus-visible::after{height:2px;background:var(--ink)}
 #hl-dialog .hl-detail-photo .frame-label{font-size:11px;color:var(--muted);background:transparent}
 }
+
+@media(min-width:900px){
+#hl-dialog .pd-dual-images{gap:0;border:0;column-gap:0}
+#hl-dialog .pd-dual-images>div{border:0;padding:0;margin:0}
+#hl-dialog .pd-dual-images .pd-companion>img{object-position:right center}
+#hl-dialog .pd-dual-images .pd-primary>img{object-position:left center}
+}
+:is(#hl-catalogue,#hl-dialog) .hl-detail-progress,#entry .hl-detail-progress,#hl-dialog .is-compact .hl-detail-progress,#hl-dialog .hl-detail-photo .hl-detail-progress{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:min(65%,clamp(92px,12vw,160px));gap:0}
+:is(#hl-catalogue,#hl-dialog,#scope-nocturne) .hl-gallery-segment::after,:is(#hl-catalogue,#hl-dialog,#scope-nocturne) .hl-gallery-segment:hover::after,:is(#hl-catalogue,#hl-dialog,#scope-nocturne) .hl-gallery-segment:focus-visible::after{height:2px;background:rgba(60,55,51,.24);box-shadow:none}
+:is(#hl-catalogue,#hl-dialog,#scope-nocturne) .hl-gallery-segment[aria-pressed=true]::after,#hl-dialog .hl-detail-photo .hl-gallery-segment[aria-pressed=true]::after{height:2px;background:var(--ink)}
+#hl-dialog .hl-detail-photo .hl-gallery-segment::after,#hl-dialog .hl-detail-photo .hl-gallery-segment:hover::after,#hl-dialog .hl-detail-photo .hl-gallery-segment:focus-visible::after,#scope-nocturne .nc-archive-pagination .hl-gallery-segment::after,#scope-nocturne .nc-archive-pagination .hl-gallery-segment:hover::after,#scope-nocturne .nc-archive-pagination .hl-gallery-segment:focus-visible::after{height:2px;background:rgba(60,55,51,.24)}
+#hl-dialog .hl-detail-photo .hl-gallery-segment[aria-pressed=true]::after,#scope-nocturne .nc-archive-pagination .hl-gallery-segment[aria-pressed=true]::after{background:var(--ink)}
+#scope-nocturne .nc-archive-pagination{width:min(100%,160px);margin-inline:auto;gap:0}
 </style>
 </body></html>
