@@ -1,0 +1,10 @@
+/* R-06.5 v3 — identical photographic canvas in both galleries. */
+#hl-catalogue #entry .product-media[data-preview]>.card-main{position:relative;overflow:hidden;aspect-ratio:2/3;height:auto}
+#hl-catalogue #entry .product-media[data-preview]>.card-main>img,#hl-dialog .hl-detail-photo>img[data-r065-frame]{display:block;width:100%;height:100%;object-fit:cover;transform-origin:center;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#hl-dialog .hl-detail-photo{overflow:hidden}
+@media(max-width:899px){
+#hl-dialog .hl-detail-layout .hl-detail-gallery,#hl-dialog .hl-detail-layout .hl-detail-photo{width:100%;height:auto;aspect-ratio:2/3}
+#hl-dialog .hl-detail-layout .hl-detail-photo>img[data-r065-frame]{position:absolute;inset:0;width:100%;height:100%}
+#entry .product-media,#entry .product-media[data-preview]>.card-main,#hl-dialog .hl-detail-photo{touch-action:pan-y}
+#entry .product-media[data-preview]>.card-main.r065-zoomed,#hl-dialog .hl-detail-photo.r065-zoomed{touch-action:none}
+}
