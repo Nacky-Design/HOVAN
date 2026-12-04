@@ -1,0 +1,29 @@
+/* R-07 contact scene: existing photograph and layout system. */
+#scope-finale .r07-visit{position:relative;background:var(--milk);color:var(--ink)}
+#scope-finale .r07-contact{display:grid;gap:16px;min-width:0;padding:var(--sp-12) var(--outer);align-content:center}
+#scope-finale .r07-contact h2{font-size:var(--f-h2);line-height:1.04;letter-spacing:-.045em;margin:0;font-weight:400}
+#scope-finale .r07-contact address{font-style:normal;font-size:var(--f-body);line-height:1.45}
+#scope-finale .r07-contact address span{font-size:var(--f-small)}
+#scope-finale .r07-map{width:100%;height:clamp(190px,19vw,300px);background:var(--paper);overflow:hidden}
+#scope-finale .r07-map iframe{display:block;width:100%;height:100%;border:0}
+#scope-finale .r07-route{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid currentColor;text-decoration:none;font-size:var(--f-small)}
+#scope-finale .r07-route:hover{color:var(--berry-deep)}
+#scope-finale .r07-fitting{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;width:100%;text-align:left;background:var(--berry-deep);color:#fff;border-color:var(--berry-deep);font-size:var(--f-small)}
+#scope-finale .r07-fitting:hover{background:var(--berry)}
+@media(min-width:900px){
+#scope-finale .r07-visit{min-height:clamp(620px,56.25vw,1100px);display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);align-items:center;isolation:isolate}
+#scope-finale .r07-visit .pause-media{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;z-index:-1}
+#scope-finale .r07-visit .pause-media img{width:100%;height:100%;object-fit:cover;object-position:right center}
+#scope-finale .r07-contact{grid-column:1;padding:var(--sp-8) var(--outer);max-width:720px;gap:12px}
+#scope-finale .r07-contact h2{font-size:clamp(44px,4.5vw,82px)}
+#scope-finale .r07-map{height:clamp(180px,15vw,300px)}
+}
+@media(min-width:900px) and (max-width:1199px){
+#scope-finale .r07-contact{padding-inline:var(--outer);gap:8px}
+#scope-finale .r07-contact h2{font-size:44px}
+}
+@media(max-width:899px){
+#scope-finale .r07-visit .pause-media{aspect-ratio:3/4}
+#scope-finale .r07-contact{gap:16px;padding:var(--sp-12) var(--outer)}
+#scope-finale .r07-map{height:240px}
+}
