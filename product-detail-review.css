@@ -58,3 +58,6 @@
 #hl-dialog .hl-detail-heading h3{padding-right:0}
 @media(min-width:900px){#hl-dialog .hl-detail-layout{grid-template-columns:min(48%,calc(100dvh * 1365 / 2048)) minmax(0,1fr)}}
 @media(max-width:899px){#hl-dialog .hl-detail-media{scroll-margin-top:0}#hl-dialog .hl-detail-heading{padding-top:8px}}
+
+/* Product characteristics — internal dividers only. */
+#hl-dialog .hl-detail-list>.hl-detail-row+.hl-detail-row{border-top:1px solid var(--line);padding-top:var(--sp-4)}
