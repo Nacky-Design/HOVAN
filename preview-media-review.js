@@ -36,7 +36,33 @@ function paintNormalized(ctx,source,n){
  if(top)ctx.drawImage(ctx,0,top,W,1,0,0,W,top);
  if(bottom)ctx.drawImage(ctx,0,H-bottom-1,W,1,0,H-bottom,W,bottom);
 }
-function normalizedURL(n){if(rasterCache.has(n))return rasterCache.get(n);const task=new Promise(resolve=>{const source=new Image();source.onload=()=>{try{const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=1500;const ctx=canvas.getContext('2d',{alpha:false});paintNormalized(ctx,source,n);canvas.toBlob(blob=>resolve(blob?URL.createObjectURL(blob):A[n]),'image/webp',.94)}catch{resolve(A[n])}};source.onerror=()=>resolve(A[n]);source.src=A[n]});rasterCache.set(n,task);return task}
+/* R-06.5 v4: conservative edge-connected studio-background correction.
+   Keep foreground pixels unchanged; do not globally alter exposure or garment colour. */
+function softenStudioBackground(ctx,W,H){
+ const im=ctx.getImageData(0,0,W,H),p=im.data,N=W*H;
+ const mask=new Uint8Array(N),queue=new Int32Array(N);
+ let head=0,tail=0;
+ const eligible=i=>{const k=i*4,r=p[k],g=p[k+1],b=p[k+2],lo=Math.min(r,g,b),hi=Math.max(r,g,b);return lo>=181&&hi-lo<=9&&r-b<=8};
+ function add(i){if(mask[i]||!eligible(i))return;mask[i]=1;queue[tail++]=i}
+ // Only seed from verified neutral, bright border pixels; do not cross strong object edges.
+ for(let x=0;x<W;x++){add(x);add((H-1)*W+x)}
+ for(let y=1;y<H-1;y++){add(y*W);add(y*W+W-1)}
+ function visit(from,to){if(mask[to]||!eligible(to))return;const a=from*4,b=to*4;if(Math.max(Math.abs(p[a]-p[b]),Math.abs(p[a+1]-p[b+1]),Math.abs(p[a+2]-p[b+2]))>13)return;mask[to]=1;queue[tail++]=to}
+ while(head<tail){const i=queue[head++],x=i%W;if(x>0)visit(i,i-1);if(x<W-1)visit(i,i+1);if(i>=W)visit(i,i-W);if(i<N-W)visit(i,i+W)}
+ if(tail<N*.025)return;
+ // Distance to foreground: feather only on the background side of the edge.
+ const dist=new Uint8Array(N);for(let i=0;i<N;i++)dist[i]=mask[i]?12:0;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(dist[i])dist[i]=Math.min(dist[i],x?dist[i-1]+1:12,y?dist[i-W]+1:12)}
+ for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){const i=y*W+x;if(dist[i])dist[i]=Math.min(dist[i],x<W-1?dist[i+1]+1:12,y<H-1?dist[i+W]+1:12)}
+ for(let i=0;i<N;i++){if(!mask[i])continue;const k=i*4,lo=Math.min(p[k],p[k+1],p[k+2]);const t=Math.min(1,dist[i]/7);const alpha=t*t*(3-2*t);const y=Math.floor(i/W)/H;
+ // Retain a restrained amount of natural floor shadow rather than flattening contact with the floor.
+ const shadow=y>.78?Math.max(0,222-lo)*.42:0;
+ const target=[248-shadow,247-shadow,244-shadow];
+ for(let q=0;q<3;q++)p[k+q]=Math.round(p[k+q]+(target[q]-p[k+q])*alpha);
+ }
+ ctx.putImageData(im,0,0);
+}
+function normalizedURL(n){if(rasterCache.has(n))return rasterCache.get(n);const task=new Promise(resolve=>{const source=new Image();source.onload=()=>{try{const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=1500;const ctx=canvas.getContext('2d',{alpha:false});paintNormalized(ctx,source,n);softenStudioBackground(ctx,1000,1500);canvas.toBlob(blob=>resolve(blob?URL.createObjectURL(blob):A[n]),'image/webp',.94)}catch{resolve(A[n])}};source.onerror=()=>resolve(A[n]);source.src=A[n]});rasterCache.set(n,task);return task}
 function previewImage(q,x,detail=false){return '<img '+(detail?'data-gallery-image ':'')+'data-r065-frame="'+q.n+'" src="'+A[q.n]+'" alt="'+x+' — '+q.role+'" decoding="async">'}
 function hydrateFrame(el,n){if(!el)return;el.dataset.r065Frame=String(n);normalizedURL(n).then(url=>{if(el.isConnected&&el.dataset.r065Frame===String(n))el.src=url})}
 function hydrateGallery(root){root.querySelectorAll('[data-r065-frame]').forEach(el=>hydrateFrame(el,+el.dataset.r065Frame))}
