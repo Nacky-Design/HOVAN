@@ -173,7 +173,7 @@ html{scroll-padding-top:calc(var(--r09-header-height) + 8px)}
    No sticky positioning, layout writes, scroll interception or feedback from transformed rectangles. */
 @media(min-width:900px) and (prefers-reduced-motion:no-preference){
 #hovan-live-system .hl-looks .hl-look{position:relative;top:auto;transform:translate3d(0,var(--r09-overlap,0px),0);margin-block:0;transition:none;overflow:hidden;overflow-anchor:none}
-#hovan-live-system .hl-looks .hl-look+.hl-look{margin-top:calc(-1 * var(--r09-overlap-size,0px))}
+#hovan-live-system .hl-looks .hl-look+.hl-look{margin-top:0}
 #hovan-live-system .hl-looks{display:block;gap:0;overflow:clip;overflow-anchor:none}
 #hovan-live-system .hl-looks .hl-look-media,#hovan-live-system .hl-looks .hl-look-head,#hovan-live-system .hl-looks .hl-products{animation:none!important;opacity:1;transform:none}
 }
@@ -182,9 +182,14 @@ html{scroll-padding-top:calc(var(--r09-header-height) + 8px)}
 const wide=matchMedia('(min-width:900px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');let pending=false,headerHeight=header.offsetHeight,queuedPulse=false;const root=document.documentElement;
 const group=looks[0]?.parentElement;let geometry=[],overlap=0;
 function measure(){headerHeight=header.offsetHeight;root.style.setProperty('--r09-header-height',headerHeight+'px');schedule()}
-function layout(){if(!group)return;const active=wide.matches&&!reduce.matches;overlap=active?Math.min(140,Math.round(innerHeight*.14)):0;group.style.setProperty('--r09-overlap-size',overlap+'px');geometry=looks.map(el=>({top:el.offsetTop,height:el.offsetHeight}));schedule()}
+function layout(){if(!group)return;const active=wide.matches&&!reduce.matches;overlap=0;group.style.removeProperty('--r09-overlap-size');geometry=looks.map(el=>({top:el.offsetTop,height:el.offsetHeight}));schedule()}
 function update(){pending=false;header.classList.toggle('r09-scrolled',window.scrollY>24);if(!wide.matches||reduce.matches||!group||!geometry.length){looks.forEach(el=>el.style.removeProperty('--r09-overlap'));return}
-const top=group.getBoundingClientRect().top;const viewport=innerHeight;const values=geometry.map((g,i)=>{if(i===geometry.length-1)return 0;const nextTop=top+geometry[i+1].top;const distance=Math.max(0,viewport-nextTop);return Math.min(overlap,distance*.20)});
+const top=group.getBoundingClientRect().top;const viewport=innerHeight;const edge=headerHeight;
+const values=geometry.map((g,i)=>{if(i===geometry.length-1)return 0;const next=geometry[i+1],nextTop=top+next.top;
+const start=Math.min(viewport,edge+next.top-g.top);
+const travel=Math.max(0,Math.min(start-edge,start-nextTop));
+return travel*.75;
+});
 looks.forEach((el,i)=>{const value=values[i].toFixed(2)+'px';if(el.style.getPropertyValue('--r09-overlap')!==value)el.style.setProperty('--r09-overlap',value)})
 }
 function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
