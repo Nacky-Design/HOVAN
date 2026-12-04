@@ -48,22 +48,6 @@
 #hovan-live-system .hl-looks #hl-look-03 .hl-product[data-product="alik"] .hl-thumb>img.look-review-full{transform-origin:50% 0;transform:translateY(-23.3%) scale(1.28)}
 #hovan-live-system .hl-looks #hl-look-02 .hl-product[data-product="mshush"] .hl-thumb>img.look-review-detail{object-fit:contain;transform:none}
 }
-</style><style>
-@media(min-width:900px){
-#hl-dialog:has(.hl-detail-layout){inset:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;box-shadow:none}
-#hl-dialog .hl-detail-layout{grid-template-columns:minmax(0,1fr) clamp(360px,34vw,620px)}
-#hl-dialog .hl-detail-media{display:block;height:100%;min-height:0;overflow:hidden}
-#hl-dialog .hl-detail-gallery{width:100%;height:100%;aspect-ratio:auto}
-#hl-dialog .hl-detail-photo{height:100%;width:100%}
-#hl-dialog .pd-dual-images{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--paper)}
-#hl-dialog .pd-dual-images>div{min-width:0;min-height:0;overflow:hidden;background:var(--surface)}
-#hl-dialog .pd-dual-images img,#hl-dialog .hl-detail-photo>img[data-r065-frame]{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-#hl-dialog .hl-detail-photo .hl-detail-progress{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:clamp(92px,12vw,160px);gap:0}
-#hl-dialog .hl-detail-photo .hl-gallery-segment::after{height:2px;background:rgba(60,55,51,.24)}
-#hl-dialog .hl-detail-photo .hl-gallery-segment[aria-pressed=true]::after{height:2px;background:var(--ink)}
-#hl-dialog .hl-detail-photo .hl-gallery-segment:hover::after,#hl-dialog .hl-detail-photo .hl-gallery-segment:focus-visible::after{height:2px;background:var(--ink)}
-#hl-dialog .hl-detail-photo .frame-label{font-size:11px;color:var(--muted);background:transparent}
-}
 </style></head><body><section aria-label="HOVAN" class="hl-section" id="hovan-live-system">
 <div class="hl-kit-overline" data-kit-chrome="" hidden="" style="display:none"><span>HOVAN / UI KIT v0.3.1</span><span>LIVE SYSTEM · MOBILE FIRST</span></div>
 <header class="hl-sys-head" data-kit-chrome="" hidden="" style="display:none"><h2 id="hl-title">Живые компоненты HOVAN</h2><p>Hero и три редакционных образа. Фото — отдельный медиа-слой, заголовки, миниатюры и действия — настоящие элементы интерфейса на токенах UI Kit.</p></header>
@@ -137,4 +121,21 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(([e
 document.addEventListener('visibilitychange',sync);if(reduce.addEventListener)reduce.addEventListener('change',sync);else reduce.addListener(sync);
 })();
 </script>
+<style>
+@media(min-width:900px){
+#hl-dialog:has(.hl-detail-layout){inset:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;box-shadow:none}
+#hl-dialog #hl-dialog-content>.hl-detail-layout{grid-template-columns:minmax(0,1fr) clamp(360px,34vw,620px);width:100%;height:100%;min-height:0}
+#hl-dialog .hl-detail-media{display:block;height:100%;min-height:0;overflow:hidden}
+#hl-dialog .hl-detail-gallery{width:100%;height:100%;aspect-ratio:auto}
+#hl-dialog .hl-detail-photo{height:100%;width:100%}
+#hl-dialog .pd-dual-images{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--paper)}
+#hl-dialog .pd-dual-images>div{min-width:0;min-height:0;overflow:hidden;background:var(--surface)}
+#hl-dialog .pd-dual-images img,#hl-dialog .hl-detail-photo>img[data-r065-frame]{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+#hl-dialog .hl-detail-photo .hl-detail-progress{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:clamp(92px,12vw,160px);gap:0}
+#hl-dialog .hl-detail-photo .hl-gallery-segment::after{height:2px;background:rgba(60,55,51,.24)}
+#hl-dialog .hl-detail-photo .hl-gallery-segment[aria-pressed=true]::after{height:2px;background:var(--ink)}
+#hl-dialog .hl-detail-photo .hl-gallery-segment:hover::after,#hl-dialog .hl-detail-photo .hl-gallery-segment:focus-visible::after{height:2px;background:var(--ink)}
+#hl-dialog .hl-detail-photo .frame-label{font-size:11px;color:var(--muted);background:transparent}
+}
+</style>
 </body></html>
