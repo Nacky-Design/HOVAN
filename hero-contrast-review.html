@@ -16,6 +16,14 @@
 #hovan-live-system .hero-contrast-copy>p{color:#fff}
 #hovan-live-system .hero-contrast-copy>h1,#hovan-live-system .hero-contrast-copy>.btn{visibility:hidden}
 }}
+
+@media(min-width:900px){
+/* Preserve the heading's ink throughout the entrance animation. */
+#hovan-live-system .hl-hero>.hl-hero-content:not(.hero-contrast-copy)>h1{animation:none!important;opacity:1!important;filter:none!important;mix-blend-mode:normal!important}
+#hovan-live-system .hero-contrast-copy>h1,#hovan-live-system .hero-contrast-copy>.btn{animation:none!important;opacity:0!important;visibility:hidden!important}
+#hovan-live-system .hl-hero:has(>#hovan-hero-motion.is-playing)>.hl-hero-content:not(.hero-contrast-copy)>p{opacity:0!important;animation:none!important}
+#hovan-live-system .hero-contrast-copy>p{animation:none!important}
+}
 </style></head><body><section aria-label="HOVAN" class="hl-section" id="hovan-live-system">
 <div class="hl-kit-overline" data-kit-chrome="" hidden="" style="display:none"><span>HOVAN / UI KIT v0.3.1</span><span>LIVE SYSTEM · MOBILE FIRST</span></div>
 <header class="hl-sys-head" data-kit-chrome="" hidden="" style="display:none"><h2 id="hl-title">Живые компоненты HOVAN</h2><p>Hero и три редакционных образа. Фото — отдельный медиа-слой, заголовки, миниатюры и действия — настоящие элементы интерфейса на токенах UI Kit.</p></header>
